@@ -1,0 +1,242 @@
+
+/* MAIN APP */
+
+.app {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(104, 70, 190, 0.17), transparent 35%),
+    radial-gradient(ellipse at 90% 30%, rgba(28, 190, 160, 0.10), transparent 35%),
+    #090d18;
+  color: #f8fafc;
+  overflow: hidden;
+}
+
+/* HEADER */
+
+header {
+  text-align: center;
+  padding: 75px 20px 35px;
+}
+
+header h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  background: linear-gradient(90deg, #a78bfa, #5eead4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 18px;
+}
+
+header p {
+  color: #a5b4c8;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* MAIN SECTION */
+
+main {
+  width: 100%;
+  max-width: 1350px;
+  margin: auto;
+  padding: 20px 35px 70px;
+}
+
+/* SEARCH FORM */
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 650px;
+  margin: 20px auto 55px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 16px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 18px;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+.search-form input::placeholder {
+  color: #8995a9;
+}
+
+.search-form button {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #8b5cf6, #14b8a6);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(139, 92, 246, 0.35);
+}
+
+/* CHARACTER GRID */
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  align-items: stretch;
+}
+
+/* CHARACTER CARD */
+
+.card {
+  background: linear-gradient(
+    145deg,
+    rgba(31, 41, 65, 0.96),
+    rgba(17, 24, 39, 0.98)
+  );
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  border-radius: 19px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(94, 234, 212, 0.55);
+  box-shadow: 0 15px 40px rgba(20, 184, 166, 0.12);
+}
+
+/* CHARACTER IMAGE */
+
+.card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.04);
+}
+
+/* CARD DETAILS */
+
+.card-info {
+  padding: 20px;
+}
+
+.card-info h2 {
+  color: #a78bfa;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 17px;
+}
+
+.card-info p {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+
+.card-info strong {
+  color: #5eead4;
+  font-weight: 600;
+}
+
+/* MESSAGES */
+
+.error {
+  text-align: center;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 12px;
+  padding: 15px;
+  max-width: 550px;
+  margin: 20px auto;
+}
+
+.loading {
+  text-align: center;
+  color: #5eead4;
+  font-size: 18px;
+  padding: 30px;
+}
+
+.empty,
+.welcome {
+  text-align: center;
+  color: #a5b4c8;
+  font-size: 16px;
+  padding: 35px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  color: #8491a5;
+  font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1050px) {
+  .character-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  .character-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  header {
+    padding-top: 55px;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 34px;
+  }
+
+  main {
+    padding: 15px;
+  }
+
+  .character-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-form {
+    flex-direction: column;
+    padding: 12px;
+  }
+
+  .search-form input,
+  .search-form button {
+    width: 100%;
+  }
+}
