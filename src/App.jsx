@@ -1,6 +1,47 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
+
+// Reusable toast notification component
+function Toast({ toast, onClose }) {
+  if (!toast) return null;
+
+  return (
+    <div
+      className={`toast toast-${toast.type}`}
+      role={toast.type === "error" ? "alert" : "status"}
+    >
+      <span className="toast-icon">
+        {toast.type === "success" ? "✓" : "!"}
+      </span>
+
+      <span className="toast-message">{toast.message}</span>
+
+      <button
+        className="toast-close"
+        onClick={onClose}
+        aria-label="Close notification"
+      >
+        ×
+      </button>
+    </div>
+  );
+}
+
+// Reusable loading skeleton
+function SkeletonCard() {
+  return (
+    <div className="skeleton-card">
+      <div className="skeleton-image"></div>
+      <div className="skeleton-info">
+        <div className="skeleton-line skeleton-title"></div>
+        <div className="skeleton-line"></div>
+        <div className="skeleton-line"></div>
+        <div className="skeleton-line short"></div>
+      </div>
+    </div>
+  );
+}
 
 function App() {
   const [search, setSearch] = useState("");
@@ -8,30 +49,49 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [searched, setSearched] = useState(false);
+  const [toast, setToast] = useState(null);
+
+  // Automatically hide toast after 3.5 seconds
+  useEffect(() => {
+    if (!toast) return;
+
+    const timer = setTimeout(() => {
+      setToast(null);
+    }, 3500);
+
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  const showToast = (message, type = "error") => {
+    setToast({ message, type });
+  };
 
   const fetchCharacters = async (e) => {
     e.preventDefault();
 
     const query = search.trim();
 
-    // Validate empty input
+    // Empty input validation
     if (!query) {
-      setError("Please enter a character name!");
+      setError("Please enter a character name before searching.");
       setCharacters([]);
       setSearched(false);
+      showToast("Search field cannot be empty!");
       return;
     }
 
-    // Validate incorrect characters
+    // Invalid character validation
     if (!/^[a-zA-Z\s'-]+$/.test(query)) {
-      setError("Invalid input! Please enter letters only.");
+      setError("Invalid input! Use letters, spaces, apostrophes or hyphens only.");
       setCharacters([]);
       setSearched(false);
+      showToast("Invalid characters in your search!");
       return;
     }
 
-    setLoading(true);
     setError("");
+    setToast(null);
+    setLoading(true);
     setCharacters([]);
     setSearched(true);
 
@@ -48,92 +108,165 @@ function App() {
 
       setCharacters(data.results);
 
+      showToast(
+        `Success! Found ${data.results.length} character(s).`,
+        "success"
+      );
+
     } catch (err) {
-      setError(err.message || "Something went wrong!");
+      setError(err.message || "Something went wrong. Please try again.");
+      showToast(err.message || "Something went wrong!");
     } finally {
       setLoading(false);
     }
   };
 
+  const handleInputChange = (e) => {
+    setSearch(e.target.value);
+
+    if (error) setError("");
+    if (toast) setToast(null);
+  };
+
   return (
     <div className="app">
 
+      <Toast toast={toast} onClose={() => setToast(null)} />
+
       <header>
+        <div className="header-badge">
+          ✦ MULTIVERSE CHARACTER DATABASE
+        </div>
+
         <h1>Rick & Morty Explorer</h1>
-        <p>Explore your favourite characters from the universe!</p>
+
+        <p>
+          Discover characters, explore their origins and
+          dive into the multiverse!
+        </p>
       </header>
 
       <main>
 
         <form className="search-form" onSubmit={fetchCharacters}>
+
+          <span className="search-icon">⌕</span>
+
           <input
             type="text"
             placeholder="Search character... (e.g. Rick)"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={handleInputChange}
+            aria-label="Search character name"
+            aria-invalid={Boolean(error)}
           />
 
-          <button type="submit">Search</button>
+          <button type="submit" disabled={loading}>
+            {loading ? (
+              <>
+                <span className="button-spinner"></span>
+                Searching...
+              </>
+            ) : (
+              "Search →"
+            )}
+          </button>
+
         </form>
 
-        {error && <p className="error">{error}</p>}
+        {error && (
+          <p className="error">
+            <span>⚠</span> {error}
+          </p>
+        )}
 
         {loading && (
-          <p className="loading">Loading characters...</p>
+          <>
+            <p className="loading">
+              Exploring the multiverse...
+            </p>
+
+            <div className="character-grid">
+              {[1, 2, 3, 4].map((item) => (
+                <SkeletonCard key={item} />
+              ))}
+            </div>
+          </>
         )}
 
         {!loading && characters.length > 0 && (
-          <div className="character-grid">
+          <>
+            <div className="results-heading">
+              <h2>Search Results</h2>
+              <span>{characters.length} characters found</span>
+            </div>
 
-            {characters.map((character) => (
-              <div className="card" key={character.id}>
+            <div className="character-grid">
 
-                <img
-                  src={character.image}
-                  alt={character.name}
-                />
+              {characters.map((character) => (
+                <div className="card" key={character.id}>
 
-                <div className="card-info">
+                  <div className="image-wrapper">
+                    <img
+                      src={character.image}
+                      alt={character.name}
+                    />
 
-                  <h2>{character.name}</h2>
+                    <span
+                      className={`status-badge ${
+                        character.status.toLowerCase()
+                      }`}
+                    >
+                      {character.status}
+                    </span>
+                  </div>
 
-                  <p>
-                    <strong>Status:</strong> {character.status}
-                  </p>
+                  <div className="card-info">
 
-                  <p>
-                    <strong>Species:</strong> {character.species}
-                  </p>
+                    <h2>{character.name}</h2>
 
-                  <p>
-                    <strong>Gender:</strong> {character.gender}
-                  </p>
+                    <p>
+                      <strong>Species:</strong> {character.species}
+                    </p>
 
-                  <p>
-                    <strong>Origin:</strong> {character.origin.name}
-                  </p>
+                    <p>
+                      <strong>Gender:</strong> {character.gender}
+                    </p>
+
+                    <p>
+                      <strong>Origin:</strong> {character.origin.name}
+                    </p>
+
+                  </div>
 
                 </div>
-              </div>
-            ))}
+              ))}
 
-          </div>
+            </div>
+          </>
         )}
 
         {!loading && searched && !error && characters.length === 0 && (
-          <p className="empty">No characters found.</p>
+          <div className="empty-state">
+            <div className="empty-icon">🔍</div>
+            <h2>No characters found</h2>
+            <p>Try another character name and explore again!</p>
+          </div>
         )}
 
         {!searched && !loading && !error && (
-          <p className="welcome">
-            Search for a character to explore!
-          </p>
+          <div className="welcome">
+            <div className="welcome-icon">🛸</div>
+            <h2>Your multiverse adventure starts here!</h2>
+            <p>Search for Rick, Morty, Summer or any character.</p>
+          </div>
         )}
 
       </main>
 
       <footer>
-        <p>Built with React | Rick and Morty Public API</p>
+        <p>Built with React | Powered by Rick and Morty Public API</p>
+        <span>Made with ♥ by Pranali</span>
       </footer>
 
     </div>

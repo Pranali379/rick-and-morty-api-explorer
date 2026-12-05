@@ -63,3 +63,34 @@ https://rickandmortyapi.com/api
 Pranali
 
 Computer Engineering Student
+
+
+---
+
+## ✨ Day 2 – Aesthetic CSS Micro-effects
+
+This update introduces smooth animations, interactive elements, and improved user feedback to enhance the overall user experience.
+
+### 🚀 New Features
+
+- **Animated Toast Notifications:** Custom success and error notification panels.
+- **Skeleton Loading:** Shimmer loading cards while fetching character data.
+- **Input Validation:** Clear error messages for empty and invalid search inputs.
+- **Micro-interactions:** Smooth hover effects, button transitions, and input focus animations.
+- **Character Cards:** Enhanced card animations and image zoom effects.
+- **Responsive Design:** Improved layouts for desktop, tablet, and mobile screens.
+- **Accessibility:** Reduced-motion support and accessible notification messages.
+
+### 🛠️ Technologies Used
+
+- React.js
+- JavaScript
+- CSS3
+- Rick and Morty Public API
+- Vite
+
+
+### 📌 Day 2 Testing
+
+All 8 functional and UI testing checks completed successfully.
+
